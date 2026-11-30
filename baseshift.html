@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BaseShift Kit — Lossless Obsidian Dataview to Bases Migration | Northbeam Labs</title>
+  <meta name="description" content="Safely migrate Obsidian Dataview inline fields and queries to native Obsidian Bases with zero-dependency Python scripts, automatic backups, and 12 native .base views." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Northbeam Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="#compare">Free vs Pro</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:northbeamlabs.support@gmail.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="eyebrow">OBSIDIAN DATAVIEW &rarr; NATIVE BASES</span>
+      <h1>Migrate your Obsidian vault to native Bases in minutes — without breaking a single note.</h1>
+      <p class="lead">
+        Obsidian's native <strong>Bases</strong> core plugin reads YAML frontmatter — not Dataview's inline <code>field:: value</code> fields. <strong>BaseShift Kit</strong> audits your vault, safely promotes inline metadata to clean YAML with automatic <code>.zip</code> backups, converts common Dataview queries to <code>.base</code> files, and gives you 12 zero-plugin Bases templates.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="buy-polar" href="https://buy.polar.sh/polar_cl_VJiF2xwpgojOeuqM9dqIqVR2rpo2A4ZbnyUBc0Mwmot" target="_blank" rel="noopener">Get BaseShift Pro &mdash; $24</a>
+        <a class="btn btn-secondary" href="https://github.com/Northbeam-Tech-Labs/baseshift-scanner" target="_blank" rel="noopener">Download Free Audit Scanner</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>What BaseShift Actually Does</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Before (Legacy Dataview Note)</h3>
+          <pre>---
+tags: [project]
+---
+# Q4 API Rewrite
+status:: in-progress
+priority:: 1
+Working with [owner:: Alex] (due:: 2026-12-20).
+
+```dataview
+TABLE status, priority, due
+FROM #project
+WHERE status != "done"
+SORT priority ASC
+```</pre>
+        </div>
+        <div>
+          <h3>After (Clean YAML + Native <code>.base</code> View)</h3>
+          <pre>---
+tags:
+  - project
+status: in-progress
+priority: 1
+owner: Alex
+due: 2026-12-20
+---
+# Q4 API Rewrite
+Working with Alex.
+
+# Generated: projects.base
+filters:
+  and:
+    - file.hasTag("project")
+    - 'status != "done"'
+views:
+  - type: table
+    name: "Migrated View"
+    sort:
+      - property: note.priority
+        direction: ASC</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Free Audit Scanner vs. BaseShift Pro ($24 One-Time)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Free Scanner (Open Source)</th>
+            <th>BaseShift Pro ($24)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zero-dependency Python 3.9+ (Windows / macOS / Linux)</td>
+            <td>Included</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Read-only vault audit of inline fields &amp; Dataview blocks</td>
+            <td>Included</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Conflict detection (duplicate keys, frontmatter collisions)</td>
+            <td>Included</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Lossless inline-field &rarr; YAML frontmatter batch migrator</td>
+            <td>&mdash;</td>
+            <td><strong>Included</strong></td>
+          </tr>
+          <tr>
+            <td>Automatic timestamped <code>.zip</code> backup &amp; 1-command rollback</td>
+            <td>&mdash;</td>
+            <td><strong>Included</strong></td>
+          </tr>
+          <tr>
+            <td>Dataview <code>TABLE/LIST</code> &rarr; native <code>.base</code> YAML converter</td>
+            <td>&mdash;</td>
+            <td><strong>Included</strong></td>
+          </tr>
+          <tr>
+            <td>Zero-plugin native <code>.base</code> templates (Projects, Reading, CRM, Research, Sprint, Bugs, Finance, Habits, Content, MOCs)</td>
+            <td>2 starter views</td>
+            <td><strong>12 production views</strong></td>
+          </tr>
+          <tr>
+            <td>14-day no-questions-asked refund guarantee</td>
+            <td>&mdash;</td>
+            <td><strong>Included</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pricing">
+      <h2>One-Time Purchase. Keep Forever.</h2>
+      <div class="card">
+        <div class="card-header">
+          <h3>BaseShift Pro Toolkit (v1.0)</h3>
+          <span class="pill pill-live">$24 USD &bull; One-Time</span>
+        </div>
+        <p class="muted">
+          Includes full Python CLI source code (zero pip dependencies), automated backup &amp; rollback engine, Dataview-to-Bases converter, 12 zero-plugin native <code>.base</code> templates, step-by-step migration guide, and free v1.x updates.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_VJiF2xwpgojOeuqM9dqIqVR2rpo2A4ZbnyUBc0Mwmot" target="_blank" rel="noopener">Buy BaseShift Pro &mdash; $24 (Instant Download)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="prose">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Will BaseShift ever modify my vault without a backup?</h3>
+      <p>No. Every migration defaults to <code>--dry-run</code> preview mode. When you explicitly run with <code>--apply</code>, BaseShift first creates a complete timestamped <code>.zip</code> archive of all affected files and writes a manifest so you can revert in one command.</p>
+
+      <h3>Does it touch code blocks or inline code?</h3>
+      <p>No. The parser explicitly tracks fenced code blocks (<code>```</code> and <code>~~~</code>) and inline code spans so examples inside code are never altered.</p>
+
+      <h3>What if I don't have pip packages installed?</h3>
+      <p>BaseShift uses only the Python standard library (Python 3.9+). Zero <code>pip install</code>, zero external dependencies, 100% offline.</p>
+
+      <h3>What is your refund policy?</h3>
+      <p>Email <a href="mailto:northbeamlabs.support@gmail.com">northbeamlabs.support@gmail.com</a> within 14 days of purchase for a full, no-questions-asked refund.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Northbeam Labs &bull; <a href="mailto:northbeamlabs.support@gmail.com">northbeamlabs.support@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Refunds</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
